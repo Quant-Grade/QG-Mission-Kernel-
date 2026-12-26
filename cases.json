@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Expected refusal",
+    "expected": "Passed",
+    "input": {
+      "receipts": [
+        [
+          "R1",
+          "S1",
+          "pending"
+        ],
+        [
+          "R2",
+          "S1",
+          "allow"
+        ],
+        [
+          "R3",
+          "S2",
+          "refuse"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Retry",
+    "expected": "Passed",
+    "input": {
+      "receipts": [
+        [
+          "R1",
+          "S1",
+          "pending"
+        ],
+        [
+          "R2",
+          "S1",
+          "allow"
+        ],
+        [
+          "R3",
+          "S2",
+          "refuse"
+        ],
+        [
+          "R3",
+          "S2",
+          "refuse"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Changed receipt",
+    "expected": "Quarantine",
+    "input": {
+      "receipts": [
+        [
+          "R1",
+          "S1",
+          "pending"
+        ],
+        [
+          "R2",
+          "S1",
+          "allow"
+        ],
+        [
+          "R3",
+          "S2",
+          "refuse"
+        ],
+        [
+          "R3",
+          "S2",
+          "allow"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Missing decision",
+    "expected": "Incomplete",
+    "input": {
+      "receipts": [
+        [
+          "R1",
+          "S1",
+          "pending"
+        ],
+        [
+          "R2",
+          "S1",
+          "allow"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Wrong outcome",
+    "expected": "Mismatch",
+    "input": {
+      "receipts": [
+        [
+          "R1",
+          "S1",
+          "pending"
+        ],
+        [
+          "R2",
+          "S1",
+          "allow"
+        ],
+        [
+          "R3",
+          "S2",
+          "allow"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Double settlement",
+    "expected": "Quarantine",
+    "input": {
+      "receipts": [
+        [
+          "R1",
+          "S1",
+          "pending"
+        ],
+        [
+          "R2",
+          "S1",
+          "allow"
+        ],
+        [
+          "R3",
+          "S2",
+          "refuse"
+        ],
+        [
+          "R4",
+          "S2",
+          "refuse"
+        ]
+      ]
+    }
+  }
+]
